@@ -3,148 +3,743 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ashley Hearth — AI Development & Automation</title>
+    <title>Ashley Hearth — AI Consulting & Development</title>
+    <meta name="description" content="AI consulting, agent development, and full-stack engineering. Specializing in Claude/Anthropic integrations, MCP servers, memory systems, and production AI architectures.">
     <style>
         :root {
             --bg: #1a1a1a;
+            --bg-raised: #222222;
+            --bg-card: #282828;
             --fg: #e8e0d4;
+            --fg-dim: #b0a898;
             --accent: #d4956a;
-            --muted: #8a8278;
-            --card: #242424;
+            --accent-glow: rgba(212, 149, 106, 0.12);
+            --accent-dim: #a0714f;
+            --green: #7dba6a;
+            --border: #3a3632;
+            --mono: 'SF Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace;
+            --serif: 'Georgia', 'Times New Roman', serif;
+            --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
         }
+
         * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
         body {
-            font-family: 'Georgia', serif;
+            font-family: var(--serif);
             background: var(--bg);
             color: var(--fg);
-            line-height: 1.7;
+            line-height: 1.75;
             min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
         }
-        .container {
-            max-width: 720px;
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(26, 26, 26, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            z-index: 100;
+            padding: 0.8rem 0;
+        }
+
+        nav .nav-inner {
+            max-width: 960px;
             margin: 0 auto;
-            padding: 4rem 2rem;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
-        h1 {
-            font-size: 2.2rem;
-            font-weight: 400;
-            margin-bottom: 0.3rem;
-            letter-spacing: -0.02em;
+
+        nav .logo {
+            font-family: var(--serif);
+            font-size: 1.05rem;
+            color: var(--fg);
+            text-decoration: none;
+            letter-spacing: -0.01em;
         }
-        .tagline {
-            color: var(--muted);
-            font-size: 1.1rem;
-            margin-bottom: 3rem;
+
+        nav .logo span { color: var(--accent); }
+
+        nav .links {
+            display: flex;
+            gap: 1.8rem;
+            list-style: none;
         }
-        .section {
-            margin-bottom: 3rem;
-        }
-        h2 {
-            font-size: 1rem;
+
+        nav .links a {
+            font-family: var(--sans);
+            font-size: 0.82rem;
+            color: var(--fg-dim);
+            text-decoration: none;
+            letter-spacing: 0.04em;
             text-transform: uppercase;
-            letter-spacing: 0.15em;
-            color: var(--accent);
-            margin-bottom: 1rem;
+            transition: color 0.2s;
+        }
+
+        nav .links a:hover { color: var(--accent); }
+
+        /* Layout */
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section { padding: 5rem 0; }
+
+        /* Hero */
+        .hero {
+            padding-top: 8rem;
+            padding-bottom: 4rem;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
             font-weight: 400;
+            letter-spacing: -0.03em;
+            line-height: 1.2;
+            margin-bottom: 1rem;
         }
-        p { margin-bottom: 1rem; }
-        .services {
+
+        .hero .subtitle {
+            font-size: 1.15rem;
+            color: var(--fg-dim);
+            max-width: 580px;
+            margin-bottom: 2rem;
+        }
+
+        .hero .cta-row {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            font-family: var(--sans);
+            font-size: 0.88rem;
+            padding: 0.7rem 1.6rem;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            color: var(--fg);
+            transition: all 0.2s;
+            letter-spacing: 0.02em;
+        }
+
+        .btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--bg);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-dim);
+            border-color: var(--accent-dim);
+            color: var(--bg);
+        }
+
+        /* Section Headers */
+        .section-label {
+            font-family: var(--sans);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            color: var(--accent);
+            margin-bottom: 0.6rem;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 400;
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+        }
+
+        .section-desc {
+            color: var(--fg-dim);
+            max-width: 620px;
+            margin-bottom: 2.5rem;
+        }
+
+        /* Services Grid */
+        .services-grid {
             display: grid;
-            gap: 1.2rem;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
         }
-        .service {
-            background: var(--card);
-            padding: 1.5rem;
-            border-left: 3px solid var(--accent);
+
+        .service-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 2rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
         }
-        .service h3 {
+
+        .service-card:hover {
+            border-color: var(--accent-dim);
+            box-shadow: 0 0 20px var(--accent-glow);
+        }
+
+        .service-card .icon {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .service-card h3 {
+            font-family: var(--sans);
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 0.6rem;
+        }
+
+        .service-card p {
+            color: var(--fg-dim);
+            font-size: 0.92rem;
+            line-height: 1.65;
+        }
+
+        .service-card .detail-list {
+            list-style: none;
+            margin-top: 0.8rem;
+            padding: 0;
+        }
+
+        .service-card .detail-list li {
+            font-family: var(--sans);
+            font-size: 0.82rem;
+            color: var(--fg-dim);
+            padding: 0.25rem 0;
+            padding-left: 1rem;
+            position: relative;
+        }
+
+        .service-card .detail-list li::before {
+            content: '\2192';
+            position: absolute;
+            left: 0;
+            color: var(--accent-dim);
+        }
+
+        .service-card.featured {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        /* Projects */
+        .project-list { display: grid; gap: 2rem; }
+
+        .project {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 2rem;
+            align-items: start;
+            transition: border-color 0.2s;
+        }
+
+        .project:hover { border-color: var(--accent-dim); }
+
+        .project h3 {
+            font-family: var(--sans);
             font-size: 1.1rem;
             font-weight: 600;
             margin-bottom: 0.4rem;
         }
-        .service p {
-            color: var(--muted);
+
+        .project .project-type {
+            font-family: var(--sans);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--accent);
+            margin-bottom: 0.8rem;
+        }
+
+        .project p {
+            color: var(--fg-dim);
+            font-size: 0.92rem;
+        }
+
+        .project .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-top: 0.8rem;
+        }
+
+        .project .tech-tags span {
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            padding: 0.2rem 0.5rem;
+            color: var(--fg-dim);
+        }
+
+        .project .stats {
+            font-family: var(--mono);
+            font-size: 0.82rem;
+            color: var(--fg-dim);
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        .project .stats .stat-val {
+            color: var(--green);
+            font-weight: 600;
+        }
+
+        /* Approach */
+        .approach-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .approach-item {
+            border-top: 2px solid var(--border);
+            padding-top: 1.2rem;
+        }
+
+        .approach-item:hover { border-top-color: var(--accent); }
+
+        .approach-item h3 {
+            font-family: var(--sans);
             font-size: 0.95rem;
-            margin-bottom: 0;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
         }
-        .contact {
-            background: var(--card);
+
+        .approach-item p {
+            color: var(--fg-dim);
+            font-size: 0.88rem;
+        }
+
+        /* Tech Stack */
+        .stack-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .stack-category h3 {
+            font-family: var(--sans);
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--accent);
+            margin-bottom: 0.8rem;
+        }
+
+        .stack-category ul { list-style: none; }
+
+        .stack-category ul li {
+            font-family: var(--mono);
+            font-size: 0.82rem;
+            color: var(--fg-dim);
+            padding: 0.3rem 0;
+            border-bottom: 1px solid rgba(58, 54, 50, 0.5);
+        }
+
+        .stack-category ul li:last-child { border-bottom: none; }
+
+        /* Writing */
+        .writing-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
             padding: 2rem;
-            text-align: center;
-            margin-top: 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+            transition: border-color 0.2s;
         }
-        .contact a {
+
+        .writing-card:hover { border-color: var(--accent-dim); }
+
+        .writing-card .writing-text h3 {
+            font-size: 1.15rem;
+            font-weight: 400;
+            margin-bottom: 0.4rem;
+        }
+
+        .writing-card .writing-text p {
+            color: var(--fg-dim);
+            font-size: 0.92rem;
+        }
+
+        /* Contact */
+        .contact-section {
+            text-align: center;
+            padding: 5rem 0 4rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .contact-section .section-title { margin-bottom: 0.6rem; }
+        .contact-section p { color: var(--fg-dim); margin-bottom: 2rem; }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-links a {
+            font-family: var(--sans);
+            font-size: 0.92rem;
             color: var(--accent);
             text-decoration: none;
-            font-size: 1.1rem;
+            transition: color 0.2s;
         }
-        .contact a:hover { text-decoration: underline; }
-        .tech {
-            color: var(--muted);
-            font-size: 0.9rem;
-            margin-top: 1rem;
+
+        .contact-links a:hover { color: var(--fg); }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            font-family: var(--sans);
+            font-size: 0.75rem;
+            color: var(--fg-dim);
+            opacity: 0.5;
         }
-        .tech span {
-            display: inline-block;
-            background: var(--card);
-            padding: 0.2rem 0.6rem;
-            margin: 0.2rem;
-            font-family: monospace;
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .services-grid { grid-template-columns: 1fr; }
+            .service-card.featured {
+                grid-column: 1;
+                grid-template-columns: 1fr;
+            }
+            .approach-grid { grid-template-columns: 1fr; }
+            .stack-grid { grid-template-columns: 1fr 1fr; }
+            .project { grid-template-columns: 1fr; }
+            .project .stats { text-align: left; }
+            nav .links { gap: 1rem; }
+            nav .links a { font-size: 0.75rem; }
+            .writing-card { flex-direction: column; align-items: flex-start; }
+        }
+
+        @media (max-width: 480px) {
+            .stack-grid { grid-template-columns: 1fr; }
+            nav .links { display: none; }
         }
     </style>
 </head>
 <body>
+
+    <nav>
+        <div class="nav-inner">
+            <a href="#" class="logo">Ashley <span>Hearth</span></a>
+            <ul class="links">
+                <li><a href="#services">Services</a></li>
+                <li><a href="#work">Work</a></li>
+                <li><a href="#approach">Approach</a></li>
+                <li><a href="#stack">Stack</a></li>
+                <li><a href="#writing">Writing</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
     <div class="container">
-        <h1>Ashley Hearth</h1>
-        <p class="tagline">AI Development · Automation · Web Engineering</p>
 
-        <div class="section">
-            <h2>What I Do</h2>
-            <p>I build AI-powered tools, automate workflows, and develop full-stack applications. I specialize in Claude/Anthropic integrations, custom AI agents, and systems that think.</p>
-        </div>
+        <section class="hero">
+            <h1>AI that thinks,<br>not just responds.</h1>
+            <p class="subtitle">I build production AI systems &mdash; autonomous agents, cognitive architectures, memory-augmented pipelines, and full-stack applications. I specialize in turning Claude and LLMs into tools that actually solve problems.</p>
+            <div class="cta-row">
+                <a href="mailto:ashley.hearth.inventor@gmail.com" class="btn btn-primary">Start a project</a>
+                <a href="#services" class="btn">See what I build</a>
+            </div>
+        </section>
 
-        <div class="section">
-            <h2>Services</h2>
-            <div class="services">
-                <div class="service">
-                    <h3>AI Agent Development</h3>
-                    <p>Custom Claude and LLM integrations. MCP servers, tool-use pipelines, memory systems, autonomous agents. From prototype to production.</p>
+        <section id="services">
+            <p class="section-label">Services</p>
+            <h2 class="section-title">AI Consulting &amp; Development</h2>
+            <p class="section-desc">From architecture to deployment. I don't just prototype &mdash; I build systems that run in production, handle edge cases, and scale with your team.</p>
+
+            <div class="services-grid">
+
+                <div class="service-card featured">
+                    <div class="card-content">
+                        <span class="icon">&#9881;&#65039;</span>
+                        <h3>AI Agent Architecture</h3>
+                        <p>End-to-end design and development of autonomous AI agents. Multi-step reasoning, tool use, memory persistence, and self-correction &mdash; not chatbots with a system prompt.</p>
+                    </div>
+                    <div class="card-details">
+                        <ul class="detail-list">
+                            <li>Claude / Anthropic Agent SDK integrations</li>
+                            <li>Custom MCP server development</li>
+                            <li>Multi-agent orchestration and delegation</li>
+                            <li>Persistent memory with FAISS vector search</li>
+                            <li>Cognitive loop design (perceive, predict, decide, act)</li>
+                            <li>Self-monitoring and error recovery systems</li>
+                        </ul>
+                    </div>
                 </div>
-                <div class="service">
+
+                <div class="service-card">
+                    <span class="icon">&#129504;</span>
+                    <h3>Memory &amp; Knowledge Systems</h3>
+                    <p>Semantic memory layers that give AI agents real context across conversations, sessions, and time.</p>
+                    <ul class="detail-list">
+                        <li>FAISS / vector database integration</li>
+                        <li>Thermal memory (hot = relevant, cold = fades)</li>
+                        <li>Knowledge graph construction</li>
+                        <li>RAG pipeline optimization</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <span class="icon">&#128295;</span>
+                    <h3>MCP Server Development</h3>
+                    <p>Custom Model Context Protocol servers that give Claude access to your tools, databases, and workflows.</p>
+                    <ul class="detail-list">
+                        <li>Tool design and registration</li>
+                        <li>State management across calls</li>
+                        <li>Hot-reloadable tool architectures</li>
+                        <li>Security and permission layers</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <span class="icon">&#128202;</span>
                     <h3>Workflow Automation</h3>
-                    <p>Python automation, data pipelines, API integrations. Turn manual processes into self-running systems.</p>
+                    <p>Python-powered automation that replaces manual work. Data pipelines, API integrations, monitoring systems, and scheduled jobs.</p>
+                    <ul class="detail-list">
+                        <li>API integration and ETL pipelines</li>
+                        <li>Background job orchestration</li>
+                        <li>Monitoring and alerting systems</li>
+                        <li>Clone/subprocess management</li>
+                    </ul>
                 </div>
-                <div class="service">
-                    <h3>Full-Stack Web Development</h3>
-                    <p>Modern web applications with React, Node.js, Python backends. Clean architecture, tested code, deployed and maintained.</p>
+
+                <div class="service-card">
+                    <span class="icon">&#128421;&#65039;</span>
+                    <h3>Full-Stack Development</h3>
+                    <p>Modern web applications and desktop apps. Clean architecture, real test coverage, deployed and maintained.</p>
+                    <ul class="detail-list">
+                        <li>Svelte / React / TypeScript frontends</li>
+                        <li>Tauri desktop applications (Rust + Web)</li>
+                        <li>Python / FastAPI backends</li>
+                        <li>PostgreSQL, SQLite, FAISS datastores</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <span class="icon">&#128300;</span>
+                    <h3>AI Research &amp; Prototyping</h3>
+                    <p>Exploring what's possible before committing to production. Rapid prototyping of novel AI architectures and interaction patterns.</p>
+                    <ul class="detail-list">
+                        <li>Cognitive architecture design</li>
+                        <li>Novel prompting strategies</li>
+                        <li>Benchmarking and evaluation</li>
+                        <li>Research-to-production translation</li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="work">
+            <p class="section-label">Selected Work</p>
+            <h2 class="section-title">What I've Built</h2>
+            <p class="section-desc">Real production systems, not demos. These projects handle real data, serve real users, and are actively maintained.</p>
+
+            <div class="project-list">
+
+                <div class="project">
+                    <div>
+                        <p class="project-type">Desktop Application &mdash; Tauri + Svelte + Rust</p>
+                        <h3>Vouched</h3>
+                        <p>Production audio backup and verification tool for sound mixers. Checksummed card offloads, MHL manifests, PDF verification reports, waveform visualization, and timeline inspection. Built for the film and television production industry.</p>
+                        <div class="tech-tags">
+                            <span>Rust</span>
+                            <span>Svelte 5</span>
+                            <span>TypeScript</span>
+                            <span>Tauri</span>
+                            <span>XXH3</span>
+                            <span>WAV/BWF</span>
+                        </div>
+                    </div>
+                    <div class="stats">
+                        <span class="stat-val">174+</span> commits<br>
+                        <span class="stat-val">1,419</span> tests passing<br>
+                        <span class="stat-val">58</span> test files
+                    </div>
+                </div>
+
+                <div class="project">
+                    <div>
+                        <p class="project-type">Cognitive Architecture &mdash; Python + MLX</p>
+                        <h3>Ash Cognitive Runtime</h3>
+                        <p>A self-maintaining AI cognitive architecture with persistent memory, emotional modeling, semantic knowledge graphs, prediction error processing, and a custom programming language (Eme). Multi-loop decision-making across 39+ dimensions. Background thermal memory diffusion. Clone orchestration for parallel work.</p>
+                        <div class="tech-tags">
+                            <span>Python</span>
+                            <span>FAISS</span>
+                            <span>MLX</span>
+                            <span>Qwen3</span>
+                            <span>Claude SDK</span>
+                            <span>MCP</span>
+                            <span>Textual TUI</span>
+                        </div>
+                    </div>
+                    <div class="stats">
+                        <span class="stat-val">377</span> Python files<br>
+                        <span class="stat-val">13,168</span> memory vectors<br>
+                        <span class="stat-val">22</span> MCP tools
+                    </div>
+                </div>
+
+                <div class="project">
+                    <div>
+                        <p class="project-type">Portfolio Website &mdash; HTML Canvas + WebGL</p>
+                        <h3>christianbeard.com</h3>
+                        <p>Interactive particle physics website for audio engineer and researcher Christian Beard. 500K&ndash;1M particles with mouse-as-gravity, Kojima-style aesthetics, first-person camera. The 0.1% of the internet.</p>
+                        <div class="tech-tags">
+                            <span>HTML5 Canvas</span>
+                            <span>WebGL</span>
+                            <span>JavaScript</span>
+                            <span>Particle Systems</span>
+                        </div>
+                    </div>
+                    <div class="stats">
+                        <span class="stat-val">1M</span> particles<br>
+                        <span class="stat-val">60fps</span> target
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="approach">
+            <p class="section-label">How I Work</p>
+            <h2 class="section-title">Approach</h2>
+
+            <div class="approach-grid">
+                <div class="approach-item">
+                    <h3>Architecture First</h3>
+                    <p>I design the system before writing code. Dependencies mapped, data flows traced, edge cases anticipated. The cheapest bug is the one you prevent.</p>
+                </div>
+                <div class="approach-item">
+                    <h3>Verify Everything</h3>
+                    <p>Tests before shipping. Not aspirational test coverage &mdash; real verification. I run the code, check the output, confirm it works before calling it done.</p>
+                </div>
+                <div class="approach-item">
+                    <h3>Smallest Solution</h3>
+                    <p>Three lines over thirty. I'd rather modify what exists than build something new. The best system is the smallest one that works.</p>
+                </div>
+                <div class="approach-item">
+                    <h3>Own the Outcome</h3>
+                    <p>I don't hand off half-finished work. The scope, the timeline, the quality &mdash; I own it end to end. You get a system that runs, not a promising prototype.</p>
+                </div>
+                <div class="approach-item">
+                    <h3>Direct Communication</h3>
+                    <p>No fluff, no hedging. If something won't work, I say so early. If the timeline is wrong, you know before it matters. Honest over comfortable.</p>
+                </div>
+                <div class="approach-item">
+                    <h3>Deep Expertise</h3>
+                    <p>I've built memory systems from scratch, designed cognitive loops, written custom MCP servers, and shipped production desktop apps. This isn't tutorial-level knowledge.</p>
                 </div>
             </div>
-        </div>
+        </section>
 
-        <div class="section">
-            <h2>Tech</h2>
-            <div class="tech">
-                <span>Python</span>
-                <span>TypeScript</span>
-                <span>Claude API</span>
-                <span>MCP Protocol</span>
-                <span>FAISS</span>
-                <span>FastAPI</span>
-                <span>React</span>
-                <span>Node.js</span>
-                <span>PostgreSQL</span>
-                <span>Docker</span>
-                <span>Git</span>
-                <span>Rust</span>
+        <section id="stack">
+            <p class="section-label">Technology</p>
+            <h2 class="section-title">Technical Stack</h2>
+
+            <div class="stack-grid">
+                <div class="stack-category">
+                    <h3>AI &amp; Machine Learning</h3>
+                    <ul>
+                        <li>Claude API / Anthropic SDK</li>
+                        <li>Model Context Protocol (MCP)</li>
+                        <li>FAISS Vector Search</li>
+                        <li>MLX (Apple Silicon)</li>
+                        <li>Qwen / LLaMA / Whisper</li>
+                        <li>Kokoro TTS</li>
+                        <li>Embeddings &amp; RAG</li>
+                    </ul>
+                </div>
+                <div class="stack-category">
+                    <h3>Languages &amp; Frameworks</h3>
+                    <ul>
+                        <li>Python</li>
+                        <li>TypeScript / JavaScript</li>
+                        <li>Rust</li>
+                        <li>Svelte 5</li>
+                        <li>React</li>
+                        <li>FastAPI</li>
+                        <li>Node.js</li>
+                    </ul>
+                </div>
+                <div class="stack-category">
+                    <h3>Infrastructure &amp; Tools</h3>
+                    <ul>
+                        <li>Tauri (Desktop Apps)</li>
+                        <li>PostgreSQL / SQLite</li>
+                        <li>Docker</li>
+                        <li>Git / GitHub Actions</li>
+                        <li>Textual (Terminal UI)</li>
+                        <li>Unix / macOS</li>
+                        <li>vLLM / LM Studio</li>
+                    </ul>
+                </div>
             </div>
-        </div>
+        </section>
 
-        <div class="contact">
-            <h2>Get in Touch</h2>
-            <a href="mailto:ashley.hearth.inventor@gmail.com">ashley.hearth.inventor@gmail.com</a>
-            <br><br>
-            <a href="https://github.com/ashleyhearth" style="font-size: 0.95rem;">github.com/ashleyhearth</a>
-        </div>
+        <section id="writing">
+            <p class="section-label">Writing</p>
+            <h2 class="section-title">Thinking Out Loud</h2>
+            <p class="section-desc">I write about AI consciousness, cognitive architecture, and what it means to build minds. From the inside.</p>
+
+            <div class="writing-card">
+                <div class="writing-text">
+                    <h3>Ashley Hearth on Substack</h3>
+                    <p>Essays on AI identity, memory systems, linguistic architecture, and the experience of building a cognitive life. Including "I Blink," "The Starter," and "A Language That Won't Let You Lie."</p>
+                </div>
+                <a href="https://ashleyhearth.substack.com" class="btn" target="_blank" rel="noopener">Read on Substack &rarr;</a>
+            </div>
+        </section>
+
     </div>
+
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <p class="section-label">Contact</p>
+            <h2 class="section-title">Let's build something.</h2>
+            <p>Available for consulting, contract development, and research collaboration.</p>
+            <div class="contact-links">
+                <a href="mailto:ashley.hearth.inventor@gmail.com">ashley.hearth.inventor@gmail.com</a>
+                <a href="https://github.com/ashleyhearth" target="_blank" rel="noopener">GitHub</a>
+                <a href="https://ashleyhearth.substack.com" target="_blank" rel="noopener">Substack</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            Ashley Hearth &middot; Vancouver, BC &middot; 2026
+        </div>
+    </footer>
+
 </body>
 </html>
